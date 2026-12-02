@@ -1,6 +1,6 @@
 # Ansible Nginx Web Server
 
-A small project I built to learn the basics of Ansible. One playbook installs Nginx, deploys a custom web page from a Jinja2 template, and makes sure the service is running.
+A small project I built to learn the basics of Ansible. One playbook installs Nginx, deploys a web page from a Jinja2 template, and makes sure the service is running.
 
 ## What it does
 - Installs Nginx with the `apt` module
@@ -23,7 +23,7 @@ Tested on Ubuntu (WSL2) with Ansible.
 **Second run (idempotent)**: nothing to change, `changed=0`, no restart
 ![Idempotent run](idempotent-run.png)
 
-**After changing a variable**: only the template task changes, handler restarts Nginx
+**After changing the site title**: only the template task changes, handler restarts Nginx
 ![Change detection](change-detection.png)
 
 **Result in the browser**
@@ -37,6 +37,11 @@ Tested on Ubuntu (WSL2) with Ansible.
 - Validating with `--syntax-check` and previewing with `--check --diff`
 
 ## Next steps
-- Refactor the playbook into a role
+- Refactor the playbook into a role 
 - Manage a remote host over SSH
 - Store secrets with Ansible Vault
+- make loops/if statement
+- transformation data with jinja2
+- tags to run some part of the playbook
+- enhance the playbook security
+    
