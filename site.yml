@@ -1,0 +1,35 @@
+- name: setup nginx webserver 
+  hosts: local
+  become: true
+  vars:
+   site_title: "Im learning ansible"
+   author: "darlinx"
+   
+   
+  tasks: 
+    - name: install nginx
+      apt:
+       name: nginx
+       state: present
+       update_cache: true
+       
+       
+    - name: deploy web page 
+      template:
+       src: templates/index.html.j2
+       dest: /var/www/html/index.html
+      notify: Restart nginx
+     
+     
+    - name: make sure nginx is running
+      service:
+        name: nginx
+        state: started
+        enabled: true
+        
+        
+  handlers:
+    - name: Restart nginx
+      service:
+       name: nginx
+       state: restarted
