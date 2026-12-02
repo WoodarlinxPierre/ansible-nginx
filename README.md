@@ -9,9 +9,11 @@ A small project I built to learn the basics of Ansible. One playbook installs Ng
 - Restarts Nginx through a handler **only when the page changes**
 
 ## Project structure
-**inventory.ini** //hosts to manage,
-**site.yml** // the playbook,
-**templates/index.html.j2** // Jinja2 template for the web page
+- `inventory.ini`: hosts to manage
+- `site.yml`: the playbook
+- `templates/index.html.j2`: Jinja2 template for the web page
+## How to run
+ansible-playbook -i inventory.ini site.yml -K
 
 Tested on Ubuntu (WSL2) with Ansible.
 
@@ -37,11 +39,9 @@ Tested on Ubuntu (WSL2) with Ansible.
 - Validating with `--syntax-check` and previewing with `--check --diff`
 
 ## Next steps
-- Refactor the playbook into a role 
+- Refactor the playbook into a role
+- Use loops and conditionals (`when`)
+- Transform data with Jinja2 filters
+- Use tags to run only part of the playbook
 - Manage a remote host over SSH
 - Store secrets with Ansible Vault
-- make loops/if statement
-- transformation data with jinja2
-- tags to run some part of the playbook
-- enhance the playbook security
-    
