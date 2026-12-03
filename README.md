@@ -10,8 +10,11 @@ A small project I built to learn the basics of Ansible. One playbook installs Ng
 
 ## Project structure
 - `inventory.ini`: hosts to manage
-- `site.yml`: the playbook
-- `templates/index.html.j2`: Jinja2 template for the web page
+- `site.yml`: main playbook
+- `roles/nginx/tasks/main.yml`: install, deploy the web page and start Nginx
+- `roles/nginx/handlers/main.yml`: restart Nginx when the page changes
+- `roles/nginx/templates/index.html.j2`: Jinja2 template for the web page
+- `roles/nginx/defaults/main.yml`: default variables
 ## How to run
 ansible-playbook -i inventory.ini site.yml -K
 
@@ -37,9 +40,9 @@ Tested on Ubuntu (WSL2) with Ansible.
 - Handlers and `notify`
 - Idempotence: describing the desired state instead of steps
 - Validating with `--syntax-check` and previewing with `--check --diff`
+- organizing a playbook 
 
 ## Next steps
-- Refactor the playbook into a role
 - Use loops and conditionals (`when`)
 - Transform data with Jinja2 filters
 - Use tags to run only part of the playbook
